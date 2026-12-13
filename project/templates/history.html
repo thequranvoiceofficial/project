@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Threat Intelligence | ScamShield AI</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='styles.css') }}">
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark cyber-nav">
+
+    <div class="container">
+
+        <a class="navbar-brand brand" href="/">
+            <span class="shield">◈</span>
+            ScamShield<span class="ai"> AI</span>
+        </a>
+
+        <div class="d-flex align-items-center gap-4">
+
+            <a href="/" class="text-secondary text-decoration-none">
+                Analyzer
+            </a>
+
+            <span class="status">
+                ● SYSTEM ONLINE
+            </span>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<main class="container py-5">
+
+    <div class="text-center mb-5">
+
+        <div class="badge-cyber">
+            THREAT INTELLIGENCE
+        </div>
+
+        <h1 class="mt-4">
+            Analysis History
+        </h1>
+
+        <p class="hero-text">
+            Review previously analyzed messages and their security assessments.
+        </p>
+
+    </div>
+
+
+    <!-- Statistics -->
+
+    <div class="row g-4 mb-5">
+
+        <div class="col-md-4">
+
+            <div class="stat-card">
+
+                <p>TOTAL ANALYSES</p>
+
+                <h2>{{ total }}</h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <div class="stat-card">
+
+                <p>HIGH RISK</p>
+
+                <h2 class="risk-high">
+                    {{ high_risk }}
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <div class="stat-card">
+
+                <p>CRITICAL</p>
+
+                <h2 class="risk-critical">
+                    {{ critical }}
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Analysis Table -->
+
+    <div class="analyzer-card">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <div>
+
+                <h2>Recent Analyses</h2>
+
+                <p class="text-secondary mb-0">
+                    Latest security assessments
+                </p>
+
+            </div>
+
+            <a href="/" class="analyze-btn text-decoration-none">
+                NEW ANALYSIS
+            </a>
+
+        </div>
+
+
+        {% if analyses %}
+
+        <div class="table-responsive">
+
+            <table class="table cyber-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>MESSAGE</th>
+                        <th>RISK</th>
+                        <th>STATUS</th>
+                        <th>DATE</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for analysis in analyses %}
+
+                    <tr>
+
+                        <td>
+
+                            <a
+                                href="/report/{{ analysis.id }}"
+                                class="message-link">
+
+                                {{ analysis.message[:70] }}
+
+                                {% if analysis.message|length > 70 %}
+                                    ...
+                                {% endif %}
+
+                            </a>
+
+                        </td>
+
+
+                        <td>
+
+                            <strong>
+                                {{ analysis.risk_score }}/100
+                            </strong>
+
+                        </td>
+
+
+                        <td>
+
+                            {% if analysis.risk_score >= 75 %}
+
+                                <span class="status-critical">
+                                    CRITICAL
+                                </span>
+
+                            {% elif analysis.risk_score >= 50 %}
+
+                                <span class="status-high">
+                                    HIGH
+                                </span>
+
+                            {% elif analysis.risk_score >= 25 %}
+
+                                <span class="status-medium">
+                                    MEDIUM
+                                </span>
+
+                            {% else %}
+
+                                <span class="status-low">
+                                    LOW
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <td class="text-secondary">
+
+                            {{ analysis.created_at }}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="text-center py-5">
+
+            <h4>No analyses yet</h4>
+
+            <p class="text-secondary">
+                Analyze your first suspicious message to see it here.
+            </p>
+
+            <a href="/" class="analyze-btn text-decoration-none">
+                START ANALYSIS
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</main>
+
+
+<footer>
+
+    <p>
+        ScamShield AI • Digital Threat Intelligence
+    </p>
+
+    <p class="footer-status">
+        SYSTEM STATUS: OPERATIONAL
+    </p>
+
+</footer>
+
+</body>
+</html>
